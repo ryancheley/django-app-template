@@ -10,7 +10,7 @@ services:
     image: template_project-web:dev
     # Dev applies migrations before serving; in production this is an
     # explicit operator action (see compose.prod.yaml).
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py migrate && python manage.py createcachetable && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/app
       # Keep the image's venv; never shadow it with a host directory.

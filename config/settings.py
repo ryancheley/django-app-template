@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 from csp.constants import SELF
+from django.http import HttpRequest
 
 
 def env_bool(name: str, default: bool) -> bool:
@@ -38,12 +39,16 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Baseline hardening (constitution: Security by Default)
     "axes",
+    "django_tripwire",
     # Apps
     "example",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # django-tripwire bans clients probing for vulnerabilities; near the top so
+    # a banned client gets nothing else out of the site.
+    "django_tripwire.middleware.tripwire_middleware",
     # Whitenoise serves collected static files in production (no separate
     # static file server in the reference stack).
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -144,6 +149,25 @@ SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG els
 SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
 SECURE_HSTS_PRELOAD = not DEBUG
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Cache shared by all gunicorn workers, so django-tripwire's strikes and bans
+# apply across processes. Run `manage.py createcachetable` after `migrate`.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    },
+}
+
+
+# django-tripwire: behind the reverse proxy REMOTE_ADDR is the proxy, which
+# appends the real client address to X-Forwarded-For.
+def tripwire_client_ip(request: HttpRequest) -> str:
+    forwarded = request.headers.get("X-Forwarded-For")
+    return forwarded.split(",")[-1].strip() if forwarded else request.META["REMOTE_ADDR"]
+
+
+TRIPWIRE_CLIENT_IP = tripwire_client_ip
 
 # django-axes: login throttling. Tune per project — these are conservative
 # starting values, not a policy statement.
