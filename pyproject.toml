@@ -12,6 +12,7 @@ dependencies = [
     "django-csp>=4.0",
     "whitenoise>=6.12",
     "gunicorn>=26.0",
+    "django-tripwire>=0.2.0",
 ]
 
 [dependency-groups]

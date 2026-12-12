@@ -97,7 +97,8 @@ CI trustworthy.
   (`manage.py check --deploy --fail-level WARNING`) as a standing gate, so
   SECURE_*/cookie/HSTS regressions fail fast.
 - Baseline hardening ships with the template: django-axes for login
-  throttling, django-csp for content security policy.
+  throttling, django-csp for content security policy, django-tripwire for
+  banning clients that probe for vulnerabilities.
 
 **Rationale**: Security controls baked into the template are inherited free by
 every project; controls added later are frequently skipped under deadline

@@ -4,6 +4,7 @@
 #
 # Migrations are an explicit operator action in production:
 #   docker compose -f compose.prod.yaml run --rm web python manage.py migrate
+#   docker compose -f compose.prod.yaml run --rm web python manage.py createcachetable
 name: template_project-prod
 
 services:

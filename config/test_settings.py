@@ -24,6 +24,9 @@ STORAGES["staticfiles"]["BACKEND"] = "django.contrib.staticfiles.storage.StaticF
 # in the template. Projects testing lockout flows re-enable it per-test.
 AXES_ENABLED = False
 
+# The database cache would need DB access in every test that makes a request.
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
 # Serve straight from STATICFILES_DIRS: no collectstatic in tests, and no
 # whitenoise startup scan of a staticfiles/ directory that does not exist.
 WHITENOISE_AUTOREFRESH = True

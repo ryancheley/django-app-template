@@ -27,6 +27,7 @@ down:
 # Apply migrations inside the web container
 migrate:
     docker compose run --rm web python manage.py migrate
+    docker compose run --rm web python manage.py createcachetable
 
 # Full test suite (xdist parallel via pyproject addopts)
 test:
