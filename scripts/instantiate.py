@@ -186,7 +186,8 @@ def main() -> int:
     print("  3. curl localhost:8000/health/   # expect status ok")
     print("  4. just prek-install")
     print("  5. just check             # run before every push")
-    print("  6. Review README.md placeholders (LICENSE holder), commit, and start building.")
+    print("  6. uvx django-probe init | sed -n 's/^Token: //p' | gh secret set DJANGO_PROBE_TOKEN")
+    print("  7. Review README.md placeholders (LICENSE holder), commit, and start building.")
     return 0
 
 
