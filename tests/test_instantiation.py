@@ -15,7 +15,13 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COPY_IGNORE = shutil.ignore_patterns(
-    ".git", ".venv", "bin", "staticfiles", "__pycache__", ".pytest_cache"
+    ".git",
+    ".venv",
+    "bin",
+    "staticfiles",
+    "__pycache__",
+    ".pytest_cache",
+    ".coverage*",
 )
 
 
