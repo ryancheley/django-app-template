@@ -52,8 +52,8 @@ Code is written for the next reader, not just the interpreter.
 - All Python code MUST pass type checking with `ty`. New code MUST be fully
   type-annotated. Any `# type: ignore` MUST carry an inline justification
   comment.
-- ty's known Django false positives (`unresolved-attribute`,
-  `invalid-assignment`, `invalid-argument-type`, `invalid-return-type`) MAY be
+- ty's known Django false positives (`missing-attribute`,
+  `invalid-assignment`, `invalid-argument-type`, `invalid-explicit-return`) MAY be
   downgraded project-wide with a comment explaining why, until ty gains Django
   awareness. All other rules stay at default severity.
 - Functions and modules MUST have a single responsibility. Duplicated logic is
