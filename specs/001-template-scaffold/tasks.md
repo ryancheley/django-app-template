@@ -88,7 +88,7 @@ Lodestar layout (plan.md Project Structure): apps at repo root alongside `config
 
 - [X] T023 [US2] Configure ruff in `pyproject.toml` (line-length 100, target py314, select E F I UP B DJ) then resolve every finding across the repo. Serial (pyproject).
       Verify: `uv run ruff check . && uv run ruff format --check .` exits 0. Commit: 🧹
-- [X] T024 [US2] Configure ty in `pyproject.toml`: `[tool.ty.rules]` downgrading exactly `unresolved-attribute`, `invalid-assignment`, `invalid-argument-type`, `invalid-return-type` to `warn`, with the in-file comment naming them as ty's known Django false positives to restore when ty gains Django awareness (research R4); annotate remaining code. Serial (pyproject).
+- [X] T024 [US2] Configure ty in `pyproject.toml`: `[tool.ty.rules]` downgrading exactly `missing-attribute`, `invalid-assignment`, `invalid-argument-type`, `invalid-explicit-return` to `warn`, with the in-file comment naming them as ty's known Django false positives to restore when ty gains Django awareness (research R4); annotate remaining code. Serial (pyproject).
       Verify: `uv run ty check` exits 0. Commit: 🔍
 - [X] T025 [US2] Create `.pre-commit-config.yaml` for prek: hygiene hooks (trailing-whitespace, end-of-file-fixer, check-yaml, check-toml, check-added-large-files, check-merge-conflict, detect-private-key), gitleaks, ruff check --fix + ruff format via `uv run`, ty via `uv run`, zizmor via pinned `uvx` on workflow files; excludes cover vendored `static/` where appropriate.
       Verify: `uvx prek@<pinned> run --all-files` exits 0. Commit: 🪝

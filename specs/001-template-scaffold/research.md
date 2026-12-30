@@ -52,8 +52,8 @@ discretion left.
 ## R4. ty configuration and the four Django downgrades
 
 - **Decision**: `[tool.ty.rules]` in pyproject downgrades exactly
-  `unresolved-attribute`, `invalid-assignment`, `invalid-argument-type`,
-  `invalid-return-type` to `warn`, with one comment block explaining these
+  `missing-attribute`, `invalid-assignment`, `invalid-argument-type`,
+  `invalid-explicit-return` to `warn`, with one comment block explaining these
   are ty's known Django false positives (ORM/manager magic) to be restored
   when ty gains Django awareness. All other rules stay at default severity.
   ty runs via `uv run ty check` so uv.lock governs its version.
