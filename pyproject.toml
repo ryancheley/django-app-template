@@ -45,11 +45,11 @@ select = ["E", "F", "I", "UP", "B", "DJ"]
 # CharField assignment, factory Meta, etc.). Downgraded to warn — visible but
 # non-blocking — until ty gains Django awareness; restore to default severity
 # then. All other rules stay at default (constitution: Code Quality).
-unresolved-attribute = "warn"
+missing-attribute = "warn"
 invalid-assignment = "warn"
 invalid-argument-type = "warn"
-invalid-return-type = "warn"
-invalid-attribute-override = "warn"
+invalid-explicit-return = "warn"
+incompatible-attribute-override = "warn"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.test_settings"
